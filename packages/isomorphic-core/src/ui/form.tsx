@@ -1,4 +1,4 @@
-import type { Schema } from 'zod';
+import type { ZodType } from 'zod';
 import { useEffect } from 'react';
 import {
   useForm,
@@ -18,7 +18,7 @@ type FormProps<TFormValues extends FieldValues> = {
   onSubmit: SubmitHandler<TFormValues>;
   children: (methods: UseFormReturn<TFormValues>) => React.ReactNode;
   useFormProps?: UseFormProps<TFormValues>;
-  validationSchema?: Schema<TFormValues>;
+  validationSchema?: ZodType<TFormValues, TFormValues>;
   fieldErrors?: FieldError[] | null;
   formError?: string | string[] | null;
   serverError?: ServerErrors<Partial<TFormValues>> | null;
